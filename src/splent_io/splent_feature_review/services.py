@@ -1,0 +1,162 @@
+from flask import current_app
+from flask_babel import gettext as _
+from splent_framework.db import db
+from splent_framework.decisions import (
+    PENDING,
+    AlreadyDecided,
+    OwnRequest,
+    answer,
+)
+from splent_framework.roles import ADMIN_ROLES
+from splent_framework.targets import changing, resolve_targets
+
+from splent_io.splent_feature_review.levels import height, standing, standings
+from splent_io.splent_feature_review.models import Review
+
+
+class ReviewRefused(ValueError):
+    """Why it cannot be decided, in words for whoever tried."""
+
+
+class ReviewService:
+    ReviewRefused = ReviewRefused
+
+    # -- what is handed in --------------------------------------------------------
+
+    def take(self, item, by) -> None:
+        """Leave it waiting for the next level that has somebody. With nobody
+        above, it is accepted as it is and that is noted."""
+        now = standing(item)
+        review = Review(level=now.level_of(by.id)).point_at(item).ask(by)
+        if not now.above(review.level):
+            review.approve_unattended()
+            answer(item, True)
+
+    # -- deciding -----------------------------------------------------------------
+
+    def decide(self, review, user, approved: bool, note: str | None = None) -> None:
+        """Answer it, or change the answer it had. ``user`` is above whoever
+        handed it in, and not below whoever answered."""
+        note = (note or "").strip()
+        if not approved and not note and current_app.config["REVIEW_RETURN_NOTE"]:
+            raise ReviewRefused(_("Say what has to change."))
+        review_id = review.id
+        with changing(review.target_type, review.target_id) as target:
+            try:
+                last = target and self.last_of(target.item)
+                if last is None or last.id != review_id:
+                    raise ReviewRefused(_("It is no longer waiting."))
+                now = standing(target.item)
+                if not self._may_decide(last, now, user):
+                    raise ReviewRefused(_("You do not review this."))
+                if last.status != PENDING:
+                    last = self._again(last, approved)
+                last.decided_as = self._decides_as(now, user)
+                (last.approve if approved else last.reject)(user, note)
+                answer(target.item, approved, user, note)
+                db.session.commit()
+            except (AlreadyDecided, OwnRequest) as late:
+                db.session.rollback()
+                raise ReviewRefused(_("It is no longer waiting.")) from late
+            except ReviewRefused:
+                db.session.rollback()
+                raise
+            except ValueError as closed:
+                # Its owner no longer takes an answer.
+                db.session.rollback()
+                raise ReviewRefused(_("It can no longer be answered.")) from closed
+
+    @staticmethod
+    def _again(last, approved: bool) -> Review:
+        """Another row about the same, for another answer."""
+        if (last.status == "approved") == approved:
+            raise ReviewRefused(_("That is the answer it has."))
+        again = Review(
+            level=last.level, target_type=last.target_type, target_id=last.target_id
+        )
+        return again.ask(last.requested_by_id)
+
+    @staticmethod
+    def _decides_as(now, user) -> str:
+        if user.id in now.heights:
+            return now.level_of(user.id)
+        return ADMIN_ROLES[0]
+
+    @staticmethod
+    def _may_decide(review, now, user) -> bool:
+        if not getattr(user, "active", True) or review.requested_by_id == user.id:
+            return False
+        above = now.above(review.level)
+        if not above:
+            # Whoever was above is not there any more. Nothing waits for ever.
+            return (
+                review.status == PENDING
+                and user.has_role(*ADMIN_ROLES)
+                and user.id not in now.authors
+            )
+        if user.id not in above:
+            return False
+        return review.decided_by_id is None or above[user.id] >= height(
+            review.decided_as
+        )
+
+    def can_decide(self, review, item, user) -> bool:
+        return self._may_decide(review, standing(item), user)
+
+    # -- reading ------------------------------------------------------------------
+
+    def may(self, item, user) -> bool:
+        """Whether they review it or did, and so have to see it."""
+        last = self.last_of(item)
+        if last is None:
+            return False
+        return (
+            user.id in standing(item).above(last.level)
+            or self._may_decide(last, standing(item), user)
+            or any(r.decided_by_id == user.id for r in self.of(item))
+        )
+
+    @staticmethod
+    def of(item) -> list[Review]:
+        """Every answer it had, the first one first."""
+        return Review.query.filter(Review.about(item)).order_by(Review.id).all()
+
+    @staticmethod
+    def last_of(item) -> Review | None:
+        about = Review.query.filter(Review.about(item))
+        return about.order_by(Review.id.desc()).first()
+
+    @staticmethod
+    def turn_of(review, item) -> str | None:
+        """The level it waits for."""
+        return standing(item).turn(review.level)
+
+    def waiting_for(self, user) -> tuple[list, list]:
+        """What waits, the oldest first, as ``(review, target)``: what waits
+        for them, and what waits for somebody below but they may answer."""
+        pairs = with_targets(Review.waiting().all())
+        theirs, others = [], []
+        for (review, target), now in zip(
+            pairs, standings([target.item for review, target in pairs]), strict=True
+        ):
+            if not self._may_decide(review, now, user):
+                continue
+            turn = now.turn(review.level)
+            mine = turn is None or now.level_of(user.id) == turn
+            (theirs if mine else others).append((review, target))
+        return theirs, others
+
+    @staticmethod
+    def decided_by(user):
+        """The query of what they answered, the latest first."""
+        return Review.decided().filter(Review.decided_by_id == user.id)
+
+
+def with_targets(reviews) -> list[tuple]:
+    """Each review with what it is about, without those whose thing is gone."""
+    targets = resolve_targets((r.target_type, r.target_id) for r in reviews)
+    return [
+        (r, targets[r.target_type, r.target_id])
+        for r in reviews
+        if (r.target_type, r.target_id) in targets
+    ]

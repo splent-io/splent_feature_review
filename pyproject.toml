@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=80.3.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splent_feature_review"
+version = "0.0.0"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.LESSER"]
+
+dependencies = [
+    "splent_framework>=1.50.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.setuptools.package-data]
+"splent_io.splent_feature_review" = [
+    "assets/vendor/**/LICENSE*",
+    "assets/vendor/**/*.LICENSE*",
+    "assets/vendor/**/NOTICE*",
+    "assets/vendor/**/notices.txt",
+    "assets/vendor/**/license.md",
+    "assets/js/**/LICENSE*",
+    "assets/js/**/*.LICENSE*",
+    "assets/js/**/NOTICE*",
+    "assets/js/**/notices.txt",
+    "assets/js/**/license.md",
+]
+
+[tool.splent]
+cli_version = "1.98.0"
+
+[tool.splent.contract]
+description = "Somebody above looks at what is handed in and accepts it or returns it, whatever it is"
+archetype = "full"
+
+[tool.splent.contract.provides]
+routes     = ["/review", "/review/<int:id>"]
+blueprints = ["review_bp"]
+models     = ["Review"]
+commands   = []
+hooks      = ["target.page"]
+services   = ["ReviewService"]
+signals    = []
+translations = []
+docker     = []
+
+[tool.splent.contract.requires]
+features = ["auth"]
+features_optional = ["submissions"]
+env_vars = ["REVIEW_LEVELS", "REVIEW_RETURN_NOTE"]
+signals  = []
+
+[tool.splent.contract.extensible]
+services  = ["ReviewService"]
+templates = ["review/index.html"]
+models    = ["Review"]
+hooks     = ["target.page"]
+routes    = true
+
+[tool.splent.config]
+# From the bottom up. What somebody hands in is reviewed by the next level
+# that has somebody.
+REVIEW_LEVELS = ["member", "lead"]
+REVIEW_RETURN_NOTE = true
+
+[tool.splent.config_schema]
+REVIEW_LEVELS = { type = "list", pattern = "[a-z][a-z0-9_]*", bind = "derivation", help = "The roles from the bottom up, as [\"member\", \"coordinator\", \"president\"]. admin and staff are the accounts of the site." }
+REVIEW_RETURN_NOTE = { type = "bool", bind = "derivation", help = "Whether returning something needs a reason." }

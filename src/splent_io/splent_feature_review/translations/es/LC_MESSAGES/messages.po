@@ -1,0 +1,122 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-30 21:03+0000\n"
+"PO-Revision-Date: 2026-12-30 21:03+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0"
+" ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/splent_io/splent_feature_review/__init__.py:34
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:2
+#: src/splent_io/splent_feature_review/templates/review/index.html:3
+#: src/splent_io/splent_feature_review/templates/review/index.html:24
+msgid "Review"
+msgstr "Revisión"
+
+#: src/splent_io/splent_feature_review/routes.py:22
+msgid "Waiting"
+msgstr "Pendiente"
+
+#: src/splent_io/splent_feature_review/routes.py:23
+msgid "Accepted"
+msgstr "Aceptada"
+
+#: src/splent_io/splent_feature_review/routes.py:24
+msgid "Returned"
+msgstr "Devuelta"
+
+#: src/splent_io/splent_feature_review/routes.py:65
+msgid "Accepted."
+msgstr "Aceptada."
+
+#: src/splent_io/splent_feature_review/routes.py:65
+msgid "Returned."
+msgstr "Devuelta."
+
+#: src/splent_io/splent_feature_review/services.py:42
+msgid "Say what has to change."
+msgstr "Indica qué hay que cambiar."
+
+#: src/splent_io/splent_feature_review/services.py:48
+#: src/splent_io/splent_feature_review/services.py:60
+msgid "It is no longer waiting."
+msgstr "Ya no está pendiente."
+
+#: src/splent_io/splent_feature_review/services.py:51
+msgid "You do not review this."
+msgstr "No te corresponde revisarlo."
+
+#: src/splent_io/splent_feature_review/services.py:67
+msgid "It can no longer be answered."
+msgstr "Ya no admite respuesta."
+
+#: src/splent_io/splent_feature_review/services.py:73
+msgid "That is the answer it has."
+msgstr "Esa es la respuesta que ya tiene."
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:10
+#, python-format
+msgid "It waits for %(role)s"
+msgstr "A la espera de %(role)s"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:10
+msgid "Nobody is above to answer. The administration does."
+msgstr "No queda nadie por encima. Responde la administración."
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:12
+msgid "Without a review, as nobody was above"
+msgstr "Sin revisión, no había nadie por encima"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:14
+msgid "A deleted account"
+msgstr "Una cuenta eliminada"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:24
+msgid "Your answer"
+msgstr "Tu respuesta"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:24
+msgid "Change the answer"
+msgstr "Cambiar la respuesta"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:27
+msgid "Accept"
+msgstr "Aceptar"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:28
+msgid "Return"
+msgstr "Devolver"
+
+#: src/splent_io/splent_feature_review/templates/review/index.html:27
+msgid "Waiting for you"
+msgstr "Pendientes de ti"
+
+#: src/splent_io/splent_feature_review/templates/review/index.html:30
+msgid "Nothing waits for you."
+msgstr "No tienes nada pendiente."
+
+#: src/splent_io/splent_feature_review/templates/review/index.html:33
+msgid "Waiting for somebody else"
+msgstr "Pendientes de otras personas"
+
+#: src/splent_io/splent_feature_review/templates/review/index.html:34
+msgid "You can answer them too."
+msgstr "También puedes responderlas."
+
+#: src/splent_io/splent_feature_review/templates/review/index.html:38
+msgid "Answered by you"
+msgstr "Respondidas por ti"
+

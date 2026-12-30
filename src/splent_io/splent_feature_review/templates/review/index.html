@@ -1,0 +1,42 @@
+{% extends shell('app') %}
+
+{% block title %}{{ _('Review') }}{% endblock %}
+
+{% macro listed(pairs) %}
+<div class="list-group mb-5">
+    {% for review, target in pairs %}
+    {% set label, tone = review_states()[review.status] %}
+    <a class="list-group-item list-group-item-action d-flex flex-wrap align-items-center gap-3 py-3"{% if target.url %} href="{{ target.url }}"{% endif %}>
+        <div class="flex-grow-1" style="min-width: 0">
+            <div class="fw-semibold text-break">{{ target.title }}</div>
+            <div class="text-muted small">
+                {%- if target.scope %}{{ target_title(target.scope) }} · {% endif -%}
+                {{ (review.decided_at or review.requested_at) | time_tag }}
+            </div>
+        </div>
+        {% if review.status != 'pending' %}<span class="badge text-bg-{{ tone }}">{{ label }}</span>{% endif %}
+    </a>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<h1 class="h2 mb-4">{{ _('Review') }}</h1>
+{{ flashes() }}
+{% if theirs %}
+<h2 class="h5 mb-3">{{ _('Waiting for you') }}</h2>
+{{ listed(theirs) }}
+{% else %}
+<div class="empty-state mb-4"><p class="empty-state__title">{{ _('Nothing waits for you.') }}</p></div>
+{% endif %}
+{% if others %}
+<h2 class="h5 mb-1">{{ _('Waiting for somebody else') }}</h2>
+<p class="text-muted mb-3">{{ _('You can answer them too.') }}</p>
+{{ listed(others) }}
+{% endif %}
+{% if decided %}
+<h2 class="h5 mb-3">{{ _('Answered by you') }}</h2>
+{{ listed(decided) }}
+{{ pager(page) }}
+{% endif %}
+{% endblock %}

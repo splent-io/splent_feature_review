@@ -1,0 +1,44 @@
+"""review: somebody above looks at what is handed in, and says yes or no.
+
+It knows nothing of what it reviews. A thing that offers ``review``
+(``register_target``) gets here with ``hand_in``, and its owner hears the
+answer. Who is above whom is REVIEW_LEVELS, and who is what comes from the
+features that keep roles.
+"""
+
+from flask_babel import lazy_gettext as _l
+from splent_framework.blueprints.base_blueprint import create_blueprint
+from splent_framework.decisions import register_reviewer
+from splent_framework.decorators.decorators import register_access_policy
+from splent_framework.nav.menu_registry import register_menu_item
+from splent_framework.services.service_locator import register_service
+
+from splent_io.splent_feature_review.levels import reviews_somewhere, wrong_levels
+from splent_io.splent_feature_review.services import ReviewService
+
+review_bp = create_blueprint(__name__)
+
+
+def init_feature(app):
+    with app.app_context():
+        wrong = wrong_levels()
+    if wrong:
+        raise ValueError(wrong)
+    register_service(app, "ReviewService", ReviewService)
+    register_reviewer(ReviewService().take, app, may=ReviewService().may)
+    register_access_policy(
+        "review.index", lambda user, endpoint, args: reviews_somewhere(user)
+    )
+    register_menu_item(
+        "review",
+        _l("Review"),
+        endpoint="review.index",
+        icon="check-square",
+        section="main",
+        order=50,
+        match=("review.",),
+    )
+
+
+def inject_context_vars(app):
+    return {}
