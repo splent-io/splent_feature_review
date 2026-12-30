@@ -1,8 +1,11 @@
 """Who reviews what, and that every answer is kept."""
 
 import threading
+from datetime import timedelta
+from types import SimpleNamespace
 
 import pytest
+from splent_framework.dates import utcnow
 from splent_framework.db import db
 from splent_framework.decisions import hand_in, may_review
 from splent_framework.helpers.test_helpers_auth import login
@@ -231,3 +234,15 @@ def test_answering_from_the_page(test_client, ids, people):
     page = post(answer="return", note="More").get_data(as_text=True)
     assert "Returned." in page and "Answered by you" in page
     assert test_client.post("/review/99", data={"answer": "accept"}).status_code == 404
+
+
+def test_after_its_deadline_nobody_answers(app, ids, monkeypatch):
+    task = _hand_in(ids)
+    over = SimpleNamespace(
+        current_id=lambda: 1, closes_at=lambda key: utcnow() - timedelta(hours=1)
+    )
+    monkeypatch.setitem(app.extensions, "splent_periods", over)
+    with pytest.raises(ReviewRefused, match="is over"):
+        _decide(ids, task, "carl")
+    # They still see it.
+    assert "carl" in _may(ids, task)

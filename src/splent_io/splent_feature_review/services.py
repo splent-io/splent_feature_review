@@ -7,6 +7,7 @@ from splent_framework.decisions import (
     OwnRequest,
     answer,
 )
+from splent_framework.periods import is_open
 from splent_framework.roles import ADMIN_ROLES
 from splent_framework.targets import changing, resolve_targets
 
@@ -40,6 +41,8 @@ class ReviewService:
         note = (note or "").strip()
         if not approved and not note and current_app.config["REVIEW_RETURN_NOTE"]:
             raise ReviewRefused(_("Say what has to change."))
+        if not is_open("review.answer"):
+            raise ReviewRefused(_("The time to review is over."))
         review_id = review.id
         with changing(review.target_type, review.target_id) as target:
             try:
@@ -84,6 +87,8 @@ class ReviewService:
 
     @staticmethod
     def _may_decide(review, now, user) -> bool:
+        if not is_open("review.answer"):
+            return False
         if not getattr(user, "active", True) or review.requested_by_id == user.id:
             return False
         above = now.above(review.level)

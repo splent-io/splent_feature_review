@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 21:03+0000\n"
+"POT-Creation-Date: 2026-12-30 21:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/splent_io/splent_feature_review/__init__.py:34
+#: src/splent_io/splent_feature_review/__init__.py:33
+msgid "Reviewing"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/__init__.py:36
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:2
 #: src/splent_io/splent_feature_review/templates/review/index.html:3
 #: src/splent_io/splent_feature_review/templates/review/index.html:24
@@ -44,24 +48,28 @@ msgstr ""
 msgid "Returned."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:42
+#: src/splent_io/splent_feature_review/services.py:43
 msgid "Say what has to change."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:48
-#: src/splent_io/splent_feature_review/services.py:60
-msgid "It is no longer waiting."
+#: src/splent_io/splent_feature_review/services.py:45
+msgid "The time to review is over."
 msgstr ""
 
 #: src/splent_io/splent_feature_review/services.py:51
+#: src/splent_io/splent_feature_review/services.py:63
+msgid "It is no longer waiting."
+msgstr ""
+
+#: src/splent_io/splent_feature_review/services.py:54
 msgid "You do not review this."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:67
+#: src/splent_io/splent_feature_review/services.py:70
 msgid "It can no longer be answered."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:73
+#: src/splent_io/splent_feature_review/services.py:76
 msgid "That is the answer it has."
 msgstr ""
 

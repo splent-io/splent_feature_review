@@ -51,7 +51,7 @@ commands   = []
 hooks      = ["target.page"]
 services   = ["ReviewService"]
 signals    = []
-translations = []
+translations = ["es"]
 docker     = []
 
 [tool.splent.contract.requires]

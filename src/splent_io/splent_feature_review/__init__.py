@@ -11,6 +11,7 @@ from splent_framework.blueprints.base_blueprint import create_blueprint
 from splent_framework.decisions import register_reviewer
 from splent_framework.decorators.decorators import register_access_policy
 from splent_framework.nav.menu_registry import register_menu_item
+from splent_framework.periods import register_deadline
 from splent_framework.services.service_locator import register_service
 
 from splent_io.splent_feature_review.levels import reviews_somewhere, wrong_levels
@@ -29,6 +30,7 @@ def init_feature(app):
     register_access_policy(
         "review.index", lambda user, endpoint, args: reviews_somewhere(user)
     )
+    register_deadline("review.answer", _l("Reviewing"), order=20)
     register_menu_item(
         "review",
         _l("Review"),
