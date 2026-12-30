@@ -7,9 +7,11 @@ features that keep roles.
 """
 
 from flask_babel import lazy_gettext as _l
+from flask_login import current_user
 from splent_framework.blueprints.base_blueprint import create_blueprint
 from splent_framework.decisions import register_reviewer
 from splent_framework.decorators.decorators import register_access_policy
+from splent_framework.desk import register_desk_item
 from splent_framework.nav.menu_registry import register_menu_item
 from splent_framework.periods import register_deadline
 from splent_framework.services.service_locator import register_service
@@ -31,6 +33,14 @@ def init_feature(app):
         "review.index", lambda user, endpoint, args: reviews_somewhere(user)
     )
     register_deadline("review.answer", _l("Reviewing"), order=20)
+    register_desk_item(
+        "review",
+        _l("To review"),
+        lambda: len(ReviewService().waiting_for(current_user)[0]),
+        "review.index",
+        pending=True,
+        order=20,
+    )
     register_menu_item(
         "review",
         _l("Review"),

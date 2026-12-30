@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 21:37+0000\n"
+"POT-Creation-Date: 2026-12-30 22:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/splent_io/splent_feature_review/__init__.py:33
+#: src/splent_io/splent_feature_review/__init__.py:35
 msgid "Reviewing"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/__init__.py:36
+#: src/splent_io/splent_feature_review/__init__.py:38
+msgid "To review"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/__init__.py:46
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:2
 #: src/splent_io/splent_feature_review/templates/review/index.html:3
 #: src/splent_io/splent_feature_review/templates/review/index.html:25
