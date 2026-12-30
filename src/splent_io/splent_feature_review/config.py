@@ -10,5 +10,6 @@ def inject_config(app):
             "REVIEW_LEVELS": os.getenv("REVIEW_LEVELS", "member,lead"),
             "REVIEW_RETURN_NOTE": os.getenv("REVIEW_RETURN_NOTE", "true").lower()
             in ("true", "1", "yes", "on"),
+            "REVIEW_REMIND_DAYS": int(os.getenv("REVIEW_REMIND_DAYS", "3")),
         }
     )

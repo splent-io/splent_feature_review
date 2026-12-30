@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 22:22+0000\n"
+"POT-Creation-Date: 2026-12-30 22:40+0000\n"
 "PO-Revision-Date: 2026-12-30 21:03+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,15 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/splent_io/splent_feature_review/__init__.py:35
+#: src/splent_io/splent_feature_review/__init__.py:37
 msgid "Reviewing"
 msgstr "Revisión"
 
-#: src/splent_io/splent_feature_review/__init__.py:38
+#: src/splent_io/splent_feature_review/__init__.py:40
 msgid "To review"
 msgstr "Por revisar"
 
-#: src/splent_io/splent_feature_review/__init__.py:46
+#: src/splent_io/splent_feature_review/__init__.py:48
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:2
 #: src/splent_io/splent_feature_review/templates/review/index.html:3
 #: src/splent_io/splent_feature_review/templates/review/index.html:25
@@ -54,30 +54,51 @@ msgstr "Aceptada."
 msgid "Returned."
 msgstr "Devuelta."
 
-#: src/splent_io/splent_feature_review/services.py:44
+#: src/splent_io/splent_feature_review/services.py:47
 msgid "Say what has to change."
 msgstr "Indica qué hay que cambiar."
 
-#: src/splent_io/splent_feature_review/services.py:46
+#: src/splent_io/splent_feature_review/services.py:49
 msgid "The time to review is over."
 msgstr "El plazo de revisión ha terminado."
 
-#: src/splent_io/splent_feature_review/services.py:52
-#: src/splent_io/splent_feature_review/services.py:64
+#: src/splent_io/splent_feature_review/services.py:55
+#: src/splent_io/splent_feature_review/services.py:67
 msgid "It is no longer waiting."
 msgstr "Ya no está pendiente."
 
-#: src/splent_io/splent_feature_review/services.py:55
+#: src/splent_io/splent_feature_review/services.py:58
 msgid "You do not review this."
 msgstr "No te corresponde revisarlo."
 
-#: src/splent_io/splent_feature_review/services.py:71
+#: src/splent_io/splent_feature_review/services.py:74
 msgid "It can no longer be answered."
 msgstr "Ya no admite respuesta."
 
-#: src/splent_io/splent_feature_review/services.py:77
+#: src/splent_io/splent_feature_review/services.py:80
 msgid "That is the answer it has."
 msgstr "Esa es la respuesta que ya tiene."
+
+#: src/splent_io/splent_feature_review/told.py:22
+msgid "Something waits for my review"
+msgstr "Hay algo que me toca revisar"
+
+#: src/splent_io/splent_feature_review/told.py:23
+#, python-format
+msgid "%(title)s waits for your review"
+msgstr "%(title)s espera tu revisión"
+
+#: src/splent_io/splent_feature_review/told.py:29
+msgid "A reminder of what I have not reviewed"
+msgstr "Recordatorio de lo que no he revisado"
+
+#: src/splent_io/splent_feature_review/told.py:31
+#, python-format
+msgid "%(num)d thing still waits for your review"
+msgid_plural "%(num)d things still wait for your review"
+msgstr[0] "Queda %(num)d por revisar"
+msgstr[1] "Quedan %(num)d por revisar"
+msgstr[2] "Quedan %(num)d por revisar"
 
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:10
 #, python-format

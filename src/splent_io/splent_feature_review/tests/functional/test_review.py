@@ -5,6 +5,7 @@ from datetime import timedelta
 from types import SimpleNamespace
 
 import pytest
+from splent_framework.notices import get_notice
 from splent_framework.dates import utcnow
 from splent_framework.db import db
 from splent_framework.decisions import hand_in, may_review
@@ -12,6 +13,7 @@ from splent_framework.helpers.test_helpers_auth import login
 from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_review.models import Review
 from splent_io.splent_feature_review.services import ReviewRefused, ReviewService
+from splent_io.splent_feature_review.told import remind
 from splent_io.splent_feature_review.tests.things import RevTask
 
 
@@ -246,3 +248,25 @@ def test_after_its_deadline_nobody_answers(app, ids, monkeypatch):
         _decide(ids, task, "carl")
     # They still see it.
     assert "carl" in _may(ids, task)
+
+
+def test_its_reviewers_are_told_and_reminded(app, ids, monkeypatch):
+    told = []
+    monkeypatch.setitem(
+        app.extensions, "splent_notices", lambda *said: told.append(said)
+    )
+    monkeypatch.setitem(app.config, "REVIEW_REMIND_DAYS", 3)
+    _hand_in(ids)
+    turn = {ids["carl"], ids["cleo"]}
+    assert told.pop() == ("review.waiting", turn, {"title": "Of ana"}, None)
+    remind()
+    assert told == []
+    Review.query.one().requested_at = utcnow() - timedelta(days=4)
+    db.session.commit()
+    remind()
+    assert {tuple(said[1])[0] for said in told} == turn
+    key, _ids, data, once = told[0]
+    assert once and get_notice(key).text(data) == "1 thing still waits for your review"
+    monkeypatch.setitem(app.config, "REVIEW_REMIND_DAYS", 0)
+    remind()
+    assert len(told) == 2

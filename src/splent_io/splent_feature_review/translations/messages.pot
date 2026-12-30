@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 22:22+0000\n"
+"POT-Creation-Date: 2026-12-30 22:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: src/splent_io/splent_feature_review/__init__.py:35
+#: src/splent_io/splent_feature_review/__init__.py:37
 msgid "Reviewing"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/__init__.py:38
+#: src/splent_io/splent_feature_review/__init__.py:40
 msgid "To review"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/__init__.py:46
+#: src/splent_io/splent_feature_review/__init__.py:48
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:2
 #: src/splent_io/splent_feature_review/templates/review/index.html:3
 #: src/splent_io/splent_feature_review/templates/review/index.html:25
@@ -52,30 +52,50 @@ msgstr ""
 msgid "Returned."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:44
+#: src/splent_io/splent_feature_review/services.py:47
 msgid "Say what has to change."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:46
+#: src/splent_io/splent_feature_review/services.py:49
 msgid "The time to review is over."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:52
-#: src/splent_io/splent_feature_review/services.py:64
+#: src/splent_io/splent_feature_review/services.py:55
+#: src/splent_io/splent_feature_review/services.py:67
 msgid "It is no longer waiting."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:55
+#: src/splent_io/splent_feature_review/services.py:58
 msgid "You do not review this."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:71
+#: src/splent_io/splent_feature_review/services.py:74
 msgid "It can no longer be answered."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:77
+#: src/splent_io/splent_feature_review/services.py:80
 msgid "That is the answer it has."
 msgstr ""
+
+#: src/splent_io/splent_feature_review/told.py:22
+msgid "Something waits for my review"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/told.py:23
+#, python-format
+msgid "%(title)s waits for your review"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/told.py:29
+msgid "A reminder of what I have not reviewed"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/told.py:31
+#, python-format
+msgid "%(num)d thing still waits for your review"
+msgid_plural "%(num)d things still wait for your review"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:10
 #, python-format

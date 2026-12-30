@@ -13,6 +13,7 @@ from splent_framework.targets import changing, resolve_targets
 
 from splent_io.splent_feature_review.levels import height, standing, standings
 from splent_io.splent_feature_review.models import Review
+from splent_io.splent_feature_review.told import tell_it_waits
 
 
 class ReviewRefused(ValueError):
@@ -33,6 +34,8 @@ class ReviewService:
         if not now.above(review.level):
             review.approve_unattended()
             answer(item, True)
+        else:
+            tell_it_waits(item, now, review.level, by)
 
     # -- deciding -----------------------------------------------------------------
 

@@ -57,7 +57,7 @@ docker     = []
 [tool.splent.contract.requires]
 features = ["auth"]
 features_optional = ["submissions"]
-env_vars = ["REVIEW_LEVELS", "REVIEW_RETURN_NOTE"]
+env_vars = ["REVIEW_LEVELS", "REVIEW_REMIND_DAYS", "REVIEW_RETURN_NOTE"]
 signals  = []
 
 [tool.splent.contract.extensible]
@@ -72,7 +72,10 @@ routes    = true
 # that has somebody.
 REVIEW_LEVELS = ["member", "lead"]
 REVIEW_RETURN_NOTE = true
+# After how many days waiting its reviewers are reminded, once a week.
+REVIEW_REMIND_DAYS = 3
 
 [tool.splent.config_schema]
 REVIEW_LEVELS = { type = "list", pattern = "[a-z][a-z0-9_]*", bind = "derivation", help = "The roles from the bottom up, as [\"member\", \"coordinator\", \"president\"]. admin and staff are the accounts of the site." }
 REVIEW_RETURN_NOTE = { type = "bool", bind = "derivation", help = "Whether returning something needs a reason." }
+REVIEW_REMIND_DAYS = { type = "int", min = 0, bind = "derivation", help = "Days something waits before its reviewers are reminded, once a week. 0 reminds nobody." }
