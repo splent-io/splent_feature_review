@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 21:16+0000\n"
+"POT-Creation-Date: 2026-12-30 21:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,52 +24,52 @@ msgstr ""
 #: src/splent_io/splent_feature_review/__init__.py:36
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:2
 #: src/splent_io/splent_feature_review/templates/review/index.html:3
-#: src/splent_io/splent_feature_review/templates/review/index.html:24
+#: src/splent_io/splent_feature_review/templates/review/index.html:25
 msgid "Review"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/routes.py:22
+#: src/splent_io/splent_feature_review/routes.py:23
 msgid "Waiting"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/routes.py:23
+#: src/splent_io/splent_feature_review/routes.py:24
 msgid "Accepted"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/routes.py:24
+#: src/splent_io/splent_feature_review/routes.py:25
 msgid "Returned"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/routes.py:65
+#: src/splent_io/splent_feature_review/routes.py:66
 msgid "Accepted."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/routes.py:65
+#: src/splent_io/splent_feature_review/routes.py:66
 msgid "Returned."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:43
+#: src/splent_io/splent_feature_review/services.py:44
 msgid "Say what has to change."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:45
+#: src/splent_io/splent_feature_review/services.py:46
 msgid "The time to review is over."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:51
-#: src/splent_io/splent_feature_review/services.py:63
+#: src/splent_io/splent_feature_review/services.py:52
+#: src/splent_io/splent_feature_review/services.py:64
 msgid "It is no longer waiting."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:54
+#: src/splent_io/splent_feature_review/services.py:55
 msgid "You do not review this."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:70
+#: src/splent_io/splent_feature_review/services.py:71
 msgid "It can no longer be answered."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/services.py:76
+#: src/splent_io/splent_feature_review/services.py:77
 msgid "That is the answer it has."
 msgstr ""
 
@@ -106,23 +106,23 @@ msgstr ""
 msgid "Return"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/templates/review/index.html:27
+#: src/splent_io/splent_feature_review/templates/review/index.html:30
 msgid "Waiting for you"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/templates/review/index.html:30
+#: src/splent_io/splent_feature_review/templates/review/index.html:33
 msgid "Nothing waits for you."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/templates/review/index.html:33
+#: src/splent_io/splent_feature_review/templates/review/index.html:36
 msgid "Waiting for somebody else"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/templates/review/index.html:34
+#: src/splent_io/splent_feature_review/templates/review/index.html:37
 msgid "You can answer them too."
 msgstr ""
 
-#: src/splent_io/splent_feature_review/templates/review/index.html:38
+#: src/splent_io/splent_feature_review/templates/review/index.html:41
 msgid "Answered by you"
 msgstr ""
 

@@ -21,7 +21,10 @@
 {% endmacro %}
 
 {% block content %}
-<h1 class="h2 mb-4">{{ _('Review') }}</h1>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <h1 class="h2 mb-0">{{ _('Review') }}</h1>
+    {{ period_picker() }}
+</div>
 {{ flashes() }}
 {% if theirs %}
 <h2 class="h5 mb-3">{{ _('Waiting for you') }}</h2>

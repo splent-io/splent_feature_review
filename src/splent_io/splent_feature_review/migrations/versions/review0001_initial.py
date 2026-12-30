@@ -21,6 +21,7 @@ def upgrade():
         sa.Column("target_id", sa.Integer(), nullable=False),
         sa.Column("level", sa.String(length=64), nullable=False),
         sa.Column("decided_as", sa.String(length=64), nullable=True),
+        sa.Column("period_id", sa.Integer(), nullable=True),
         sa.Column(
             "status", sa.String(length=16), nullable=False, server_default="pending"
         ),
@@ -34,6 +35,7 @@ def upgrade():
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("pending_key"),
     )
+    op.create_index("ix_review_period_id", "review", ["period_id"])
     op.create_index("ix_review_target", "review", ["target_type", "target_id"])
     op.create_index("ix_review_target_id", "review", ["target_id"])
     op.create_index("ix_review_status", "review", ["status"])

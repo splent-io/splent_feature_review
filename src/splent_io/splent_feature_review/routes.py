@@ -3,6 +3,7 @@ from flask_babel import gettext as _
 from flask_login import current_user, login_required
 from splent_framework.db import db
 from splent_framework.pages import page_of
+from splent_framework.periods import period_shown
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.targets import target_of
 
@@ -36,7 +37,7 @@ def index():
     if not reviews_somewhere(current_user):
         abort(403)
     theirs, others = reviews.waiting_for(current_user)
-    page = page_of(reviews.decided_by(current_user))
+    page = page_of(reviews.decided_by(current_user, period_shown()))
     return render_template(
         "review/index.html",
         theirs=theirs,

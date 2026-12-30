@@ -21,3 +21,4 @@ class Review(DecisionMixin, TargetMixin, db.Model):
     level = db.Column(db.String(64), nullable=False)
     #: The level whoever decided had then. None when nobody did.
     decided_as = db.Column(db.String(64))
+    period_id = db.Column(db.Integer, index=True)

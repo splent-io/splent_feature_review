@@ -7,7 +7,7 @@ from splent_framework.decisions import (
     OwnRequest,
     answer,
 )
-from splent_framework.periods import is_open
+from splent_framework.periods import current_period, is_open
 from splent_framework.roles import ADMIN_ROLES
 from splent_framework.targets import changing, resolve_targets
 
@@ -28,7 +28,8 @@ class ReviewService:
         """Leave it waiting for the next level that has somebody. With nobody
         above, it is accepted as it is and that is noted."""
         now = standing(item)
-        review = Review(level=now.level_of(by.id)).point_at(item).ask(by)
+        review = Review(level=now.level_of(by.id), period_id=current_period())
+        review = review.point_at(item).ask(by)
         if not now.above(review.level):
             review.approve_unattended()
             answer(item, True)
@@ -41,7 +42,7 @@ class ReviewService:
         note = (note or "").strip()
         if not approved and not note and current_app.config["REVIEW_RETURN_NOTE"]:
             raise ReviewRefused(_("Say what has to change."))
-        if not is_open("review.answer"):
+        if not is_open("review.answer", review):
             raise ReviewRefused(_("The time to review is over."))
         review_id = review.id
         with changing(review.target_type, review.target_id) as target:
@@ -75,7 +76,10 @@ class ReviewService:
         if (last.status == "approved") == approved:
             raise ReviewRefused(_("That is the answer it has."))
         again = Review(
-            level=last.level, target_type=last.target_type, target_id=last.target_id
+            level=last.level,
+            period_id=last.period_id,
+            target_type=last.target_type,
+            target_id=last.target_id,
         )
         return again.ask(last.requested_by_id)
 
@@ -87,7 +91,7 @@ class ReviewService:
 
     @staticmethod
     def _may_decide(review, now, user) -> bool:
-        if not is_open("review.answer"):
+        if not is_open("review.answer", review):
             return False
         if not getattr(user, "active", True) or review.requested_by_id == user.id:
             return False
@@ -139,7 +143,9 @@ class ReviewService:
     def waiting_for(self, user) -> tuple[list, list]:
         """What waits, the oldest first, as ``(review, target)``: what waits
         for them, and what waits for somebody below but they may answer."""
-        pairs = with_targets(Review.waiting().all())
+        pairs = with_targets(
+            Review.waiting().filter(Review.period_id == current_period()).all()
+        )
         theirs, others = [], []
         for (review, target), now in zip(
             pairs, standings([target.item for review, target in pairs]), strict=True
@@ -152,9 +158,11 @@ class ReviewService:
         return theirs, others
 
     @staticmethod
-    def decided_by(user):
-        """The query of what they answered, the latest first."""
-        return Review.decided().filter(Review.decided_by_id == user.id)
+    def decided_by(user, period_id: int | None):
+        """The query of what they answered in a period, the latest first."""
+        return Review.decided().filter(
+            Review.decided_by_id == user.id, Review.period_id == period_id
+        )
 
 
 def with_targets(reviews) -> list[tuple]:
