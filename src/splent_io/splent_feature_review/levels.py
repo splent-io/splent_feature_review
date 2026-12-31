@@ -2,6 +2,7 @@
 
 REVIEW_LEVELS names the roles from the bottom up. What somebody hands in is
 reviewed by the next level that has somebody, and anybody above may step in.
+With REVIEW_ACCEPT at ``every``, each level above answers in its turn.
 Nobody reviews what is theirs, whatever their level.
 
 A level is a role over the thing (somebody coordinates its group), or one of
@@ -29,6 +30,10 @@ def wrong_levels() -> str | None:
     if len(set(names)) != len(names):
         return "REVIEW_LEVELS has a level twice"
     return None
+
+
+def every_level_accepts() -> bool:
+    return current_app.config["REVIEW_ACCEPT"] == "every"
 
 
 def height(name: str | None) -> int:

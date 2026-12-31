@@ -29,7 +29,8 @@ def init_feature(app):
     if wrong:
         raise ValueError(wrong)
     register_service(app, "ReviewService", ReviewService)
-    register_reviewer(ReviewService().take, app, may=ReviewService().may)
+    service = ReviewService()
+    register_reviewer(service.take, app, may=service.may, moved=service.moved)
     register_access_policy(
         "review.index", lambda user, endpoint, args: reviews_somewhere(user)
     )

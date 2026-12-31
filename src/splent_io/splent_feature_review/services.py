@@ -3,6 +3,7 @@ from flask_babel import gettext as _
 from splent_framework.db import db
 from splent_framework.decisions import (
     PENDING,
+    REJECTED,
     AlreadyDecided,
     OwnRequest,
     answer,
@@ -11,7 +12,12 @@ from splent_framework.periods import current_period, is_open
 from splent_framework.roles import ADMIN_ROLES
 from splent_framework.targets import changing, resolve_targets
 
-from splent_io.splent_feature_review.levels import height, standing, standings
+from splent_io.splent_feature_review.levels import (
+    every_level_accepts,
+    height,
+    standing,
+    standings,
+)
 from splent_io.splent_feature_review.models import Review
 from splent_io.splent_feature_review.told import tell_it_waits
 
@@ -30,12 +36,25 @@ class ReviewService:
         above, it is accepted as it is and that is noted."""
         now = standing(item)
         review = Review(level=now.level_of(by.id), period_id=current_period())
-        review = review.point_at(item).ask(by)
-        if not now.above(review.level):
+        self._leave_waiting(review.point_at(item).ask(by), item, now, by)
+
+    def moved(self, item, by) -> None:
+        """It waits in another place, for those above its author there. What
+        others accepted where it was does not count."""
+        last = self.last_of(item)
+        if last is None or last.status != PENDING:
+            return
+        now = standing(item)
+        last.level = now.level_of(last.requested_by_id)
+        self._leave_waiting(last, item, now, by)
+
+    @staticmethod
+    def _leave_waiting(review, item, now, by) -> None:
+        if now.above(review.level):
+            tell_it_waits(item, now, review.level, by)
+        else:
             review.approve_unattended()
             answer(item, True)
-        else:
-            tell_it_waits(item, now, review.level, by)
 
     # -- deciding -----------------------------------------------------------------
 
@@ -60,7 +79,10 @@ class ReviewService:
                     last = self._again(last, approved)
                 last.decided_as = self._decides_as(now, user)
                 (last.approve if approved else last.reject)(user, note)
-                answer(target.item, approved, user, note)
+                if approved and self._goes_on(last, now):
+                    self._pass_on(last, target.item, now, user)
+                else:
+                    answer(target.item, approved, user, note)
                 db.session.commit()
             except (AlreadyDecided, OwnRequest) as late:
                 db.session.rollback()
@@ -72,6 +94,18 @@ class ReviewService:
                 # Its owner no longer takes an answer.
                 db.session.rollback()
                 raise ReviewRefused(_("It can no longer be answered.")) from closed
+
+    @staticmethod
+    def _goes_on(review, now) -> bool:
+        """Whether somebody above still has to accept what this one did."""
+        return every_level_accepts() and bool(now.above(review.decided_as))
+
+    @staticmethod
+    def _pass_on(last, item, now, user) -> None:
+        """Leave it waiting for the level above the one that accepted it."""
+        following = Review(level=last.decided_as, period_id=last.period_id)
+        following.point_at(item).ask(last.requested_by_id)
+        tell_it_waits(item, now, following.level, user)
 
     @staticmethod
     def _again(last, approved: bool) -> Review:
@@ -108,6 +142,14 @@ class ReviewService:
             )
         if user.id not in above:
             return False
+        if every_level_accepts():
+            if review.status == PENDING:
+                # Each one in its turn, so nobody is passed over.
+                return above[user.id] == min(above.values())
+            if review.status == REJECTED and ReviewService._goes_on(review, now):
+                # Returned before it got to the top. It comes back when its
+                # author hands it in again.
+                return False
         return review.decided_by_id is None or above[user.id] >= height(
             review.decided_as
         )

@@ -17,7 +17,8 @@ class Review(DecisionMixin, TargetMixin, db.Model):
     target_offer = "review"
 
     id = db.Column(db.Integer, primary_key=True)
-    #: The level of whoever handed it in, by its name. It is reviewed above.
+    #: The level it comes from, by its name, and it is reviewed above: the one
+    #: of whoever handed it in, or the last one that accepted it.
     level = db.Column(db.String(64), nullable=False)
     #: The level whoever decided had then. None when nobody did, and empty when
     #: it is not known who, as in what another application brought.

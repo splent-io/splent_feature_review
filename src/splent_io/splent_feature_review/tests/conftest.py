@@ -25,6 +25,7 @@ def product(test_app, monkeypatch):
         "BABEL_SUPPORTED_LOCALES": ["en"],
         "BABEL_DEFAULT_LOCALE": "en",
         "REVIEW_LEVELS": ["member", "coordinator", "president"],
+        "REVIEW_ACCEPT": "next",
         "REVIEW_RETURN_NOTE": True,
     }
     for name, value in settings.items():
