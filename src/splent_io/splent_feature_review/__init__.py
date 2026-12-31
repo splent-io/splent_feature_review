@@ -13,10 +13,10 @@ from splent_framework.decisions import register_reviewer
 from splent_framework.decorators.decorators import register_access_policy
 from splent_framework.desk import register_desk_item
 from splent_framework.nav.menu_registry import register_menu_item
-from splent_framework.periods import register_deadline
+from splent_framework.periods import register_deadline, register_period_content
 from splent_framework.services.service_locator import register_service
 
-from splent_io.splent_feature_review import told
+from splent_io.splent_feature_review import kept, told
 from splent_io.splent_feature_review.levels import reviews_somewhere, wrong_levels
 from splent_io.splent_feature_review.services import ReviewService
 
@@ -34,6 +34,7 @@ def init_feature(app):
         "review.index", lambda user, endpoint, args: reviews_somewhere(user)
     )
     told.register()
+    register_period_content("review", _l("Review"), kept.entries, order=60)
     register_deadline("review.answer", _l("Reviewing"), order=20)
     register_desk_item(
         "review",

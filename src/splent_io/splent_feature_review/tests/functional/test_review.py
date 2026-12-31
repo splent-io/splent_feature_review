@@ -11,6 +11,7 @@ from splent_framework.db import db
 from splent_framework.decisions import hand_in, may_review
 from splent_framework.helpers.test_helpers_auth import login
 from splent_io.splent_feature_auth.models import User
+from splent_io.splent_feature_review import kept
 from splent_io.splent_feature_review.models import Review
 from splent_io.splent_feature_review.services import ReviewRefused, ReviewService
 from splent_io.splent_feature_review.told import remind
@@ -270,3 +271,16 @@ def test_its_reviewers_are_told_and_reminded(app, ids, monkeypatch):
     monkeypatch.setitem(app.config, "REVIEW_REMIND_DAYS", 0)
     remind()
     assert len(told) == 2
+
+
+def test_what_a_period_keeps(app, ids):
+    task = _hand_in(ids)
+    _decide(ids, task, "carl", False, "Say more")
+    _decide(ids, task, "carl", True, "Fine now")
+    with app.test_request_context():
+        ((_name, sheet),) = kept.entries(None)
+        assert list(kept.entries(3)) == []
+    rows = sheet.splitlines()
+    assert len(rows) == 3
+    assert "Of ana;ana@us.es" in rows[1] and "Returned;carl@us.es" in rows[1]
+    assert "Accepted" in rows[2] and rows[2].endswith("Fine now")

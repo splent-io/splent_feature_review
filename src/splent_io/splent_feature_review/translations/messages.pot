@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 22:40+0000\n"
+"POT-Creation-Date: 2026-12-31 02:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,30 +18,66 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: src/splent_io/splent_feature_review/__init__.py:37
-msgid "Reviewing"
-msgstr ""
-
-#: src/splent_io/splent_feature_review/__init__.py:40
-msgid "To review"
-msgstr ""
-
-#: src/splent_io/splent_feature_review/__init__.py:48
+#: src/splent_io/splent_feature_review/__init__.py:49
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:2
 #: src/splent_io/splent_feature_review/templates/review/index.html:3
 #: src/splent_io/splent_feature_review/templates/review/index.html:25
 msgid "Review"
 msgstr ""
 
+#: src/splent_io/splent_feature_review/__init__.py:38
+msgid "Reviewing"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/__init__.py:41
+msgid "To review"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:14
 #: src/splent_io/splent_feature_review/routes.py:23
 msgid "Waiting"
 msgstr ""
 
+#: src/splent_io/splent_feature_review/kept.py:15
 #: src/splent_io/splent_feature_review/routes.py:24
 msgid "Accepted"
 msgstr ""
 
+#: src/splent_io/splent_feature_review/kept.py:16
 #: src/splent_io/splent_feature_review/routes.py:25
 msgid "Returned"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:28
+msgid "Title"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:28
+msgid "Handed in by"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:28
+msgid "Handed in"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:29
+msgid "Answer"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:29
+msgid "Answered by"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:29
+msgid "Answered"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:29
+msgid "Note"
+msgstr ""
+
+#: src/splent_io/splent_feature_review/kept.py:44
+msgid "Answers"
 msgstr ""
 
 #: src/splent_io/splent_feature_review/routes.py:66
@@ -86,11 +122,11 @@ msgstr ""
 msgid "%(title)s waits for your review"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/told.py:29
+#: src/splent_io/splent_feature_review/told.py:30
 msgid "A reminder of what I have not reviewed"
 msgstr ""
 
-#: src/splent_io/splent_feature_review/told.py:31
+#: src/splent_io/splent_feature_review/told.py:32
 #, python-format
 msgid "%(num)d thing still waits for your review"
 msgid_plural "%(num)d things still wait for your review"
