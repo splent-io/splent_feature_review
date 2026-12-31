@@ -6,9 +6,9 @@ from splent_framework.decisions import REVIEW
 from splent_framework.hooks.template_hooks import register_template_hook
 from splent_framework.people import person_names
 from splent_framework.targets import target_of
-from splent_io.splent_feature_auth.models import User
 
 from splent_io.splent_feature_review.forms import ActionForm
+from splent_io.splent_feature_review.repositories import AccountRepository
 from splent_io.splent_feature_review.services import ReviewService
 
 
@@ -26,7 +26,7 @@ def review_panel(item):
         "review/_panel.html",
         last=last,
         history=history,
-        people=person_names(User.query.filter(User.id.in_(ids))),
+        people=person_names(AccountRepository().with_ids(ids)),
         turn=service.turn_of(last, item) if last.waits else None,
         can_decide=service.can_decide(last, item, current_user),
         form=ActionForm(),

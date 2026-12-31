@@ -10,6 +10,7 @@ from splent_framework.decisions import (
 )
 from splent_framework.periods import current_period, is_open
 from splent_framework.roles import ADMIN_ROLES
+from splent_framework.services.BaseService import BaseService
 from splent_framework.targets import changing, resolve_targets
 
 from splent_io.splent_feature_review.levels import (
@@ -19,15 +20,21 @@ from splent_io.splent_feature_review.levels import (
     standings,
 )
 from splent_io.splent_feature_review.models import Review
+from splent_io.splent_feature_review.repositories import ReviewRepository
 from splent_io.splent_feature_review.told import tell_it_waits
+
+_reviews = ReviewRepository()
 
 
 class ReviewRefused(ValueError):
     """Why it cannot be decided, in words for whoever tried."""
 
 
-class ReviewService:
+class ReviewService(BaseService):
     ReviewRefused = ReviewRefused
+
+    def __init__(self):
+        super().__init__(_reviews)
 
     # -- what is handed in --------------------------------------------------------
 
@@ -173,12 +180,11 @@ class ReviewService:
     @staticmethod
     def of(item) -> list[Review]:
         """Every answer it had, the first one first."""
-        return Review.query.filter(Review.about(item)).order_by(Review.id).all()
+        return _reviews.of(item)
 
     @staticmethod
     def last_of(item) -> Review | None:
-        about = Review.query.filter(Review.about(item))
-        return about.order_by(Review.id.desc()).first()
+        return _reviews.last_of(item)
 
     @staticmethod
     def turn_of(review, item) -> str | None:
@@ -188,9 +194,7 @@ class ReviewService:
     def waiting_for(self, user) -> tuple[list, list]:
         """What waits, the oldest first, as ``(review, target)``: what waits
         for them, and what waits for somebody below but they may answer."""
-        pairs = with_targets(
-            Review.waiting().filter(Review.period_id == current_period()).all()
-        )
+        pairs = with_targets(self.repository.waiting(current_period()))
         theirs, others = [], []
         for (review, target), now in zip(
             pairs, standings([target.item for review, target in pairs]), strict=True
@@ -205,9 +209,7 @@ class ReviewService:
     @staticmethod
     def decided_by(user, period_id: int | None):
         """The query of what they answered in a period, the latest first."""
-        return Review.decided().filter(
-            Review.decided_by_id == user.id, Review.period_id == period_id
-        )
+        return _reviews.decided_by(user.id, period_id)
 
 
 def with_targets(reviews) -> list[tuple]:

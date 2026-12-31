@@ -13,7 +13,7 @@ from splent_framework.site import local_today
 from splent_framework.targets import target_of
 
 from splent_io.splent_feature_review.levels import reviews_somewhere, standings
-from splent_io.splent_feature_review.models import Review
+from splent_io.splent_feature_review.repositories import ReviewRepository
 
 
 def register() -> None:
@@ -60,11 +60,10 @@ def remind() -> None:
     days = current_app.config["REVIEW_REMIND_DAYS"]
     if not days:
         return
-    late = Review.waiting().filter(
-        Review.period_id == current_period(),
-        Review.requested_at < utcnow() - timedelta(days=days),
+    late = ReviewRepository().waiting_since_before(
+        current_period(), utcnow() - timedelta(days=days)
     )
-    pairs = with_targets(late.all())
+    pairs = with_targets(late)
     waiting: dict[int, int] = {}
     for (review, _target), now in zip(
         pairs, standings([target.item for _review, target in pairs]), strict=True

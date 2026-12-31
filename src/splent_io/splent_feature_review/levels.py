@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from flask import current_app
 from splent_framework.decisions import authors_of
 from splent_framework.roles import role_pairs, roles_anywhere
-from splent_io.splent_feature_auth.models import User
+
+from splent_io.splent_feature_review.repositories import AccountRepository
 
 
 def level_names() -> list[str]:
@@ -70,7 +71,7 @@ class Standing:
 
 def standings(items) -> list[Standing]:
     names = level_names()
-    accounts = User.query.filter(User.role.in_(names), User.active.is_(True))
+    accounts = AccountRepository().active_with_role(names)
     of_the_site = [(user.id, user.role) for user in accounts]
     found = []
     for item, pairs in zip(items, role_pairs(items), strict=True):

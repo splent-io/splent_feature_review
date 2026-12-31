@@ -1,7 +1,6 @@
 from flask import abort, flash, redirect, render_template, request, url_for
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
-from splent_framework.db import db
 from splent_framework.pages import page_of
 from splent_framework.periods import period_shown
 from splent_framework.services.service_locator import service_proxy
@@ -10,7 +9,6 @@ from splent_framework.targets import target_of
 from splent_io.splent_feature_review import review_bp
 from splent_io.splent_feature_review.forms import ActionForm
 from splent_io.splent_feature_review.levels import reviews_somewhere
-from splent_io.splent_feature_review.models import Review
 from splent_io.splent_feature_review.services import ReviewRefused, with_targets
 
 reviews = service_proxy("ReviewService")
@@ -53,7 +51,7 @@ def decide(id):
     if not ActionForm().validate_on_submit():
         abort(400)
     verdict = request.form.get("answer")
-    review = db.session.get(Review, id)
+    review = reviews.get_by_id(id)
     target = review and review.target
     if verdict not in ("accept", "return"):
         abort(400)

@@ -4,9 +4,11 @@ from flask_babel import gettext as _
 from splent_framework.people import person_names
 from splent_framework.sheets import as_sheet
 from splent_framework.targets import resolve_targets
-from splent_io.splent_feature_auth.models import User
 
-from splent_io.splent_feature_review.models import Review
+from splent_io.splent_feature_review.repositories import (
+    AccountRepository,
+    ReviewRepository,
+)
 
 
 def answers() -> dict:
@@ -18,12 +20,12 @@ def answers() -> dict:
 
 
 def entries(period_id):
-    found = Review.query.filter_by(period_id=period_id).order_by(Review.id).all()
+    found = ReviewRepository().in_period(period_id)
     if not found:
         return
     targets = resolve_targets((r.target_type, r.target_id) for r in found)
     ids = {r.requested_by_id for r in found} | {r.decided_by_id for r in found}
-    names = person_names(User.query.filter(User.id.in_(ids)))
+    names = person_names(AccountRepository().with_ids(ids))
     header = [
         *("Id", _("Title"), _("Handed in by"), _("Handed in")),
         *(_("Answer"), _("Answered by"), _("Answered"), _("Note")),
