@@ -19,6 +19,11 @@ class Review(DecisionMixin, TargetMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     #: The level of whoever handed it in, by its name. It is reviewed above.
     level = db.Column(db.String(64), nullable=False)
-    #: The level whoever decided had then. None when nobody did.
+    #: The level whoever decided had then. None when nobody did, and empty when
+    #: it is not known who, as in what another application brought.
     decided_as = db.Column(db.String(64))
     period_id = db.Column(db.Integer, index=True)
+
+    @property
+    def unattended(self) -> bool:
+        return super().unattended and self.decided_as is None

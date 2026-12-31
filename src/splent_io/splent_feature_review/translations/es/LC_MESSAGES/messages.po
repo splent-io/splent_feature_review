@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 02:13+0000\n"
+"POT-Creation-Date: 2026-12-31 08:08+0000\n"
 "PO-Revision-Date: 2026-12-30 21:03+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -150,22 +150,26 @@ msgid "Without a review, as nobody was above"
 msgstr "Sin revisión, no había nadie por encima"
 
 #: src/splent_io/splent_feature_review/templates/review/_panel.html:14
+msgid "It is not known who answered"
+msgstr "No consta quién respondió"
+
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:16
 msgid "A deleted account"
 msgstr "Una cuenta eliminada"
 
-#: src/splent_io/splent_feature_review/templates/review/_panel.html:24
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:26
 msgid "Your answer"
 msgstr "Tu respuesta"
 
-#: src/splent_io/splent_feature_review/templates/review/_panel.html:24
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:26
 msgid "Change the answer"
 msgstr "Cambiar la respuesta"
 
-#: src/splent_io/splent_feature_review/templates/review/_panel.html:27
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:29
 msgid "Accept"
 msgstr "Aceptar"
 
-#: src/splent_io/splent_feature_review/templates/review/_panel.html:28
+#: src/splent_io/splent_feature_review/templates/review/_panel.html:30
 msgid "Return"
 msgstr "Devolver"
 

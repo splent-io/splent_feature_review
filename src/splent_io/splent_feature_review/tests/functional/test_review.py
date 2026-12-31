@@ -284,3 +284,10 @@ def test_what_a_period_keeps(app, ids):
     assert len(rows) == 3
     assert "Of ana;ana@us.es" in rows[1] and "Returned;carl@us.es" in rows[1]
     assert "Accepted" in rows[2] and rows[2].endswith("Fine now")
+
+
+def test_an_answer_that_another_application_brought():
+    """It is not known who gave it, and that is not the same as nobody."""
+    known = Review(status="approved", decided_as="")
+    alone = Review(status="approved", decided_as=None)
+    assert alone.unattended and not known.unattended

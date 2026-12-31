@@ -10,6 +10,8 @@
                     {%- if turn %}{{ _('It waits for %(role)s', role=role_label(turn)) }}{% else %}{{ _('Nobody is above to answer. The administration does.') }}{% endif -%}
                 {%- elif r.unattended -%}
                     {{ _('Without a review, as nobody was above') }} · {{ r.decided_at | datetime }}
+                {%- elif r.decided_by_id is none -%}
+                    {{ _('It is not known who answered') }} · {{ r.decided_at | datetime }}
                 {%- else -%}
                     {{ people.get(r.decided_by_id, _('A deleted account')) }} · {{ role_label(r.decided_as) }} · {{ r.decided_at | datetime }}
                 {%- endif -%}
